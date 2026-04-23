@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App | Bilternational</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <section class="title">
+        <h1 class="cursor typewriter-animation">WEATHERWISE - Bilternational</h1>
+    </section>
+
+    <main class="weather-layout">
+
+        <section class="search-box">
+            <form action="/" method="GET">
+                <input type="text" placeholder="Search for a city" name="city" required>
+            </form>
+        </section>
+
+        <section class="current-weather">
+            <div class="current-weather-left">
+                <h2>
+                    <%= weatherData ? weatherData.city + ", " + weatherData.country : "City" %>
+                </h2>
+
+                <p>
+                    <%= weatherData ? weatherData.description : "" %>
+                </p>
+
+                <h3>
+                    <%= weatherData ? Math.round(weatherData.temperature) + "°" : "" %>
+                </h3>
+
+                <span class="feels-like">
+                    Feels like
+                    <%= weatherData ? Math.round(weatherData.apparentTemperature) + "°" : "" %>
+                </span>
+            </div>
+
+            <div class="current-weather-right">
+                <%= weatherData ? weatherData.icon : "" %>
+            </div>
+        </section>
+
+        <section class="today-forecast">
+            <h2>Today's Forecast</h2>
+
+            <div class="forecast-hours">
+                <% if (weatherData && weatherData.hourlyForecast) { %>
+
+                    <% weatherData.hourlyForecast.forEach(hour=> { %>
+                        <div class="forecast-item">
+                            <p class="forecast-time">
+                                <%= hour.time %>
+                            </p>
+                            <div class="forecast-icon">
+                                <%= hour.icon %>
+                            </div>
+                            <p class="forecast-temp">
+                                <%= hour.temperature %>°
+                            </p>
+                        </div>
+                        <% }) %>
+
+                            <% } else { %>
+
+                                <div class="forecast-item">
+
+                                </div>
+
+                                <% } %>
+            </div>
+
+            <div class="forecast-metrics">
+                <div class="metric-card">
+                    <p class="metric-label">Humidity</p>
+                    <p class="metric-value">
+                        <%= weatherData ? weatherData.humidity + "%" : "" %>
+                    </p>
+                </div>
+
+                <div class="metric-card">
+                    <p class="metric-label">Wind</p>
+                    <p class="metric-value">
+                        <%= weatherData ? Math.round(weatherData.windSpeed) + " km/h" : "" %>
+                    </p>
+                </div>
+
+                <div class="metric-card">
+                    <p class="metric-label">Chance of Rain</p>
+                    <p class="metric-value">
+                        <%= weatherData ? weatherData.chanceOfRain + "%" : "" %>
+                    </p>
+                </div>
+
+                <div class="metric-card">
+                    <p class="metric-label">UV Index</p>
+                    <p class="metric-value">
+                        <%= weatherData ? weatherData.uvIndex : "" %>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="air-conditions">
+            <h2>Recommendation</h2>
+            <div class="recommendation-box">
+               <% if (weatherData && weatherData.ai) { %>
+             <div class="ai-recommendation">
+             <p><strong>Wear a <%= weatherData.ai.outfit %> </strong> </p>
+             <p><strong>Great weather for  <%= weatherData.ai.activity %></strong> </p>
+              <p><strong>Umbrella? <%= weatherData.ai.umbrella %> </strong> </p>
+               <div class="status-badge"><strong><%= weatherData.ai.status %></strong></div>
+              </div>
+               <% } %>
+
+              <!--  <h3 class="recommendation-text">
+                    Great weather for outdoor activities.
+                    After 6 PM, wear a light jacket.
+                </h3>
+                -->
+            </div>
+        </section>
+
+        <aside class="week-forecast">
+            <h2>7-Day Forecast</h2>
+
+            <div class="week-header">
+                <p>Day</p>
+                <p>Weather</p>
+                <p>Max/Min</p>
+            </div>
+
+            <% if (weatherData && weatherData.weekForecast) { %>
+
+                <% weatherData.weekForecast.forEach(day=> { %>
+                    <div class="week-item">
+                        <p class="week-day">
+                            <%= day.day %>
+                        </p>
+                        <div class="week-icon">
+                            <%= day.icon %>
+                        </div>
+                        <p class="week-status">
+                            <%= day.description %>
+                        </p>
+                        <p class="week-temp">
+                            <%= day.maxTemp %>/<%= day.minTemp %>
+                        </p>
+                    </div>
+                    <% }) %>
+
+                        <% } else { %>
+
+                            <div class="week-item">
+
+                            </div>
+
+                            <% } %>
+        </aside>
+
+    </main>
+</body>
+
+</html>
