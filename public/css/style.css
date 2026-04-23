@@ -1,0 +1,352 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0f1b32;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.title {
+    margin-bottom: 2em;
+}
+
+.title h1 {
+    text-align: center;
+    color: beige;
+}
+
+.cursor {
+    position: relative;
+    width: 4em;
+    margin: 0 auto;
+    font-size: 30px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    transform: translateY(-50%);
+}
+
+.typewriter-animation {
+    animation:
+        typewriter 5s steps(50) 1s 1 normal both,
+        blinkingCursor 500ms steps(50) infinite normal;
+}
+
+@keyframes typewriter {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+.weather-layout {
+    display: grid;
+    grid-template-columns: 3fr 1.5fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+        "search week"
+        "current week"
+        "today week"
+        "air week";
+    gap: 20px;
+    min-height: 85vh;
+
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.weather-layout>* {
+    background-color: #2f3b52;
+    color: white;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.current-weather {
+    grid-area: current;
+    min-height: 180px;
+    background-color: #0f1b32;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.feels-like {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.current-weather-left h2 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.current-weather-left p {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 25px;
+}
+
+.current-weather-left h3 {
+    font-size: 64px;
+    font-weight: bold;
+}
+
+.current-weather-right {
+    font-size: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.today-forecast {
+    grid-area: today;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.today-forecast h2 {
+    font-size: 20px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.forecast-hours {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.forecast-item {
+    text-align: center;
+    padding: 10px 5px;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.forecast-item:last-child {
+    border-right: none;
+}
+
+.forecast-time {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 12px;
+}
+
+.forecast-icon {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.forecast-temp {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.forecast-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.metric-card {
+    background-color: #11306b;
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+.metric-label {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 8px;
+}
+
+.metric-value {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.week-forecast {
+    grid-area: week;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.week-forecast h2 {
+    font-size: 20px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.week-header {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+
+    padding: 10px 0 15px 0;
+    margin-bottom: 10px;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.week-header p {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.week-header p:last-child {
+    text-align: right;
+}
+
+.week-item {
+    display: grid;
+    grid-template-columns: 1fr 50px 1.4fr 1fr;
+    align-items: center;
+    gap: 10px;
+
+    padding: 16px 0;
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.week-item:last-child {
+    border-bottom: none;
+}
+
+.week-day {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.week-icon {
+    font-size: 28px;
+    text-align: center;
+}
+
+.week-status {
+    font-size: 15px;
+    color: white;
+}
+
+.week-temp {
+    font-size: 15px;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.air-conditions {
+    grid-area: air;
+    min-height: 180px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.air-conditions h2 {
+    font-size: 20px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.recommendation-box {
+    background-color: #11306b;
+    border-radius: 16px;
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.recommendation-box p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: white;
+}
+
+.recommendation-text {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    color: #ffffff;
+
+    text-shadow:
+        1px 1px 0 #5c8df6;
+
+    animation: subtleShadow 1s ease-in-out infinite alternate;
+}
+
+@keyframes subtleShadow {
+    0% {
+        transform: translate(0, 0);
+        text-shadow:
+            1px 1px 0 #5c8df6;
+    }
+
+    100% {
+        transform: translate(-2px, -2px);
+        text-shadow:
+            1px 1px 0 #5c8df6;
+    }
+}
+
+.search-box {
+    grid-area: search;
+    height: 60px;
+    display: flex;
+    align-items: center;
+}
+
+.search-box form {
+    width: 100%;
+    height: 100%;
+}
+
+.search-box input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    padding: 0 15px;
+    border-radius: 16px;
+
+    background-color: transparent;
+    color: white;
+    font-size: 16px;
+}
+
+.search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.today-forecast {
+    grid-area: today;
+    min-height: 140px;
+}
+
+.air-conditions {
+    grid-area: air;
+    min-height: 140px;
+}
+
+.week-forecast {
+    grid-area: week;
+    min-height: 100%;
+}
